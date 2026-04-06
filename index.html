@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #e94560;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+    }
+
+    #hello-btn {
+      padding: 1rem 2.5rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+      background: #e94560;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+    }
+
+    #hello-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 28px rgba(233, 69, 96, 0.6);
+    }
+
+    #hello-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Overlay */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.25s ease;
+    }
+
+    #overlay.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .card {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .speech-bubble {
+      background: #e94560;
+      color: white;
+      font-size: 1.6rem;
+      font-weight: bold;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      margin-top: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 34px;
+      text-align: center;
+    }
+
+    .close-btn:hover {
+      background: #e94560;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hello World</h1>
+  <button id="hello-btn" onclick="showTerry()">Click Me!</button>
+
+  <div id="overlay" onclick="hideOnOverlay(event)">
+    <div class="card">
+      <button class="close-btn" onclick="hideTerry()">✕</button>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Terry_Crews_2019_by_Glenn_Francis.jpg/440px-Terry_Crews_2019_by_Glenn_Francis.jpg"
+        alt="Terry Crews"
+      />
+      <div class="speech-bubble">HELLO WORLD!!! 💪</div>
+    </div>
+  </div>
+
+  <script>
+    function showTerry() {
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('visible');
+    }
+
+    function hideTerry() {
+      const overlay = document.getElementById('overlay');
+      overlay.classList.remove('visible');
+    }
+
+    function hideOnOverlay(e) {
+      if (e.target === document.getElementById('overlay')) {
+        hideTerry();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') hideTerry();
+    });
+  </script>
+
+</body>
+</html>
